@@ -12,7 +12,7 @@ from .entity import SolarEdgeWarmwaterEntity
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
-    from homeassistant.helpers.entity_platform import AddEntitiesCallback
+    from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
     from . import SolarEdgeWarmwaterConfigEntry
     from .coordinator import SolarEdgeWarmwaterCoordinator
@@ -28,7 +28,7 @@ def _parse_level(value: Any) -> float:
 async def async_setup_entry(
     _hass: HomeAssistant,
     entry: SolarEdgeWarmwaterConfigEntry,
-    async_add_entities: AddEntitiesCallback,
+    async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up the select platform."""
     coordinator = entry.runtime_data

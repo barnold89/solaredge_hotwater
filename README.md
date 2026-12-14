@@ -19,21 +19,26 @@ A custom Home Assistant integration for controlling and monitoring SolarEdge hot
 
 ## Installation
 
-### HACS (recommended)
+### Marketplace (recommended)
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=barnold89&repository=solaredge_hotwater&category=integration)
+<!-- ha-marketplace:exclude-start -->
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=barnold89&repository=solaredge_hotwater&category=integration)
 
-1. Open HACS in your Home Assistant instance.
-2. Go to **Integrations** → click the three-dot menu → **Custom repositories**.
-3. Add `https://github.com/barnold89/solaredge_hotwater` as an **Integration**.
-4. Search for **SolarEdge Hot Water Controller** and install it.
-5. Restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
+1. Open the **Marketplace** in Home Assistant (2026.11 or newer).
+2. Search for **SolarEdge Hot Water Controller** and install it.
+3. Restart Home Assistant.
 
+On Home Assistant versions before 2026.11, install it through HACS as a custom
+repository of type **Integration**: `https://github.com/barnold89/solaredge_hotwater`.
+
+<!-- ha-marketplace:exclude-start -->
 ### Manual
 
 1. Download or clone this repository.
 2. Copy the `custom_components/solaredge_hotwater` folder into your Home Assistant `custom_components` directory.
 3. Restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
@@ -95,6 +100,7 @@ Your Site ID is visible in the URL when you log in to the [SolarEdge monitoring 
 https://monitoring.solaredge.com/one#/residential/dashboard?siteId=<SITE_ID>
 ```
 
+<!-- ha-marketplace:exclude-start -->
 ## Contributing
 
 Pull requests and issue reports are welcome at [github.com/barnold89/solaredge_hotwater](https://github.com/barnold89/solaredge_hotwater).
@@ -102,3 +108,4 @@ Pull requests and issue reports are welcome at [github.com/barnold89/solaredge_h
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+<!-- ha-marketplace:exclude-end -->
