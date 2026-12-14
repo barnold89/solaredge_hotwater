@@ -1,10 +1,16 @@
 {
   "domain": "solaredge_hotwater",
   "name": "SolarEdge Hot Water Controller",
+  "categories": [
+    "climate.water_heaters"
+  ],
   "codeowners": [
     "@barnold89"
   ],
   "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
   "documentation": "https://github.com/barnold89/solaredge_hotwater",
   "integration_type": "device",
   "iot_class": "cloud_polling",
