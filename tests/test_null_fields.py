@@ -6,8 +6,13 @@ from typing import Any
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
+from homeassistant.helpers.device_registry import DeviceInfo
 
-from custom_components.solaredge_hotwater.const import CONF_DEVICE_ID, CONF_SITE_ID
+from custom_components.solaredge_hotwater.const import (
+    CONF_DEVICE_ID,
+    CONF_SITE_ID,
+    DOMAIN,
+)
 from custom_components.solaredge_hotwater.coordinator import (
     HotWaterData,
     SolarEdgeWarmwaterCoordinator,
@@ -55,8 +60,16 @@ def test_device_info_null() -> None:
 
     device_info = sensor.device_info
 
-    assert device_info["name"] == "SolarEdge Warmwater"
-    assert device_info["manufacturer"] == "SolarEdge"
+    assert device_info == DeviceInfo(
+        identifiers={(DOMAIN, "device")},
+        name="SolarEdge Warmwater",
+        manufacturer="SolarEdge",
+        model=None,
+        serial_number=None,
+        configuration_url=(
+            "https://monitoring.solaredge.com/one#/residential/dashboard?siteId=site"
+        ),
+    )
 
 
 async def test_device_configurations_null() -> None:

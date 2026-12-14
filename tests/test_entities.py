@@ -6,11 +6,13 @@ from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
+from homeassistant.helpers.device_registry import DeviceInfo
 
 from custom_components.solaredge_hotwater.binary_sensor import (
     BINARY_SENSOR_DESCRIPTIONS,
     SolarEdgeWarmwaterBinarySensor,
 )
+from custom_components.solaredge_hotwater.const import DOMAIN
 from custom_components.solaredge_hotwater.select import SolarEdgeOperationMode
 from custom_components.solaredge_hotwater.sensor import (
     SENSOR_DESCRIPTIONS,
@@ -92,11 +94,17 @@ def test_device_info() -> None:
     """Build the device info from deviceInfo in /info."""
     device_info = SolarEdgeOperationMode(_coordinator()).device_info
 
-    assert device_info["name"] == "SolarEdge Heizstab"
-    assert device_info["model"] == "SMRT-HOT-WTR-30-S2"
-    assert device_info["serial_number"] == "0000000"
-    assert device_info["configuration_url"] == (
-        "https://monitoring.solaredge.com/one#/residential/dashboard?siteId=site"
+    # Compared as a whole: DeviceInfo is a dataclass since Core 2026.11 and
+    # dict-style access is deprecated, while older releases use a TypedDict.
+    assert device_info == DeviceInfo(
+        identifiers={(DOMAIN, "device")},
+        name="SolarEdge Heizstab",
+        manufacturer="SolarEdge",
+        model="SMRT-HOT-WTR-30-S2",
+        serial_number="0000000",
+        configuration_url=(
+            "https://monitoring.solaredge.com/one#/residential/dashboard?siteId=site"
+        ),
     )
 
 
